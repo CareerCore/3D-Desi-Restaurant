@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Desi Restaurant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f0f0f;
+color:white;
+overflow-x:hidden;
+perspective:1200px;
+}
+
+/* ===== NAVBAR ===== */
+
+nav{
+position:fixed;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+width:90%;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(15px);
+border-radius:20px;
+box-shadow:0 10px 30px rgba(255,165,0,0.2);
+}
+
+.logo{
+font-size:32px;
+font-weight:700;
+color:orange;
+text-shadow:0 0 15px orange;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.3s;
+}
+
+nav ul li a:hover{
+color:orange;
+}
+
+/* ===== HERO ===== */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+background:
+linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.75)),
+url('https://images.unsplash.com/photo-1504674900247-0877df9cc836');
+background-size:cover;
+background-position:center;
+}
+
+.hero h2{
+font-size:70px;
+color:orange;
+text-shadow:0 0 20px orange;
+animation:float 3s ease-in-out infinite;
+}
+
+.hero p{
+margin-top:15px;
+font-size:20px;
+color:#ddd;
+}
+
+.hero button{
+margin-top:30px;
+padding:14px 35px;
+font-size:18px;
+font-weight:600;
+border:none;
+border-radius:12px;
+background:orange;
+cursor:pointer;
+transition:0.4s;
+}
+
+.hero button:hover{
+transform:scale(1.1);
+box-shadow:0 0 25px orange;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+/* ===== SECTION ===== */
+
+section{
+padding:100px 7%;
+}
+
+.section-title{
+text-align:center;
+font-size:45px;
+margin-bottom:60px;
+color:orange;
+}
+
+/* ===== CATEGORY ===== */
+
+.category{
+margin-bottom:70px;
+}
+
+.category h3{
+font-size:32px;
+margin-bottom:30px;
+border-left:5px solid orange;
+padding-left:15px;
+}
+
+/* ===== FOOD GRID ===== */
+
+.food-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+gap:30px;
+}
+
+/* ===== CARD ===== */
+
+.card{
+background:#1b1b1b;
+border-radius:25px;
+overflow:hidden;
+transition:0.5s;
+transform-style:preserve-3d;
+box-shadow:0 15px 35px rgba(0,0,0,0.5);
+}
+
+.card:hover{
+transform:rotateY(10deg) rotateX(8deg) translateY(-12px);
+box-shadow:0 20px 50px rgba(255,165,0,0.25);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+transition:0.5s;
+}
+
+.card:hover img{
+transform:scale(1.08);
+}
+
+.card-content{
+padding:20px;
+}
+
+.card h4{
+font-size:25px;
+margin-bottom:10px;
+}
+
+.price{
+color:orange;
+font-size:22px;
+font-weight:600;
+margin-bottom:18px;
+}
+
+/* ===== BUTTONS ===== */
+
+.buttons{
+display:flex;
+gap:10px;
+}
+
+.card button{
+flex:1;
+padding:12px;
+border:none;
+border-radius:10px;
+font-weight:600;
+cursor:pointer;
+transition:0.4s;
+}
+
+.add{
+background:orange;
+color:black;
+}
+
+.buy{
+background:white;
+color:black;
+}
+
+.card button:hover{
+transform:translateY(-3px) scale(1.03);
+}
+
+/* ===== CART ===== */
+
+.cart{
+background:#1a1a1a;
+padding:35px;
+border-radius:25px;
+box-shadow:0 20px 50px rgba(255,165,0,0.15);
+}
+
+.cart h3{
+font-size:35px;
+margin-bottom:25px;
+color:orange;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px 0;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.remove-btn{
+background:red;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.total{
+margin-top:25px;
+font-size:28px;
+color:orange;
+font-weight:600;
+}
+
+.checkout{
+margin-top:20px;
+padding:14px 30px;
+background:orange;
+border:none;
+border-radius:12px;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+background:black;
+text-align:center;
+padding:30px;
+margin-top:50px;
+}
+
+@media(max-width:768px){
+
+.hero h2{
+font-size:42px;
+}
+
+nav{
+padding:15px 20px;
+}
+
+nav ul{
+gap:12px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+
+<nav>
+
+<div class="logo">Desi Tandoor</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#cart">Cart</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- ===== HERO ===== -->
+
+<section class="hero" id="home">
+
+<h2>Welcome To Desi Tandoor</h2>
+
+<p>Experience Authentic Pakistani Taste</p>
+
+<button onclick="document.getElementById('menu').scrollIntoView()">
+Explore Menu
+</button>
+
+</section>
+
+<!-- ===== MENU ===== -->
+
+<section id="menu">
+
+<h2 class="section-title">Our Menu</h2>
+
+<!-- ===== NAAN ===== -->
+
+<div class="category">
+
+<h3>🥖 Naan</h3>
+
+<div class="food-container">
+
+<div class="card">
+<img src="butter.png">
+
+<div class="card-content">
+<h4>Butter Naan</h4>
+<p class="price">PKR 100</p>
+
+<div class="buttons">
+<button class="add" onclick="addToCart('Butter Naan',100)">Add To Cart</button>
+<button class="buy" onclick="buyNow('Butter Naan')">Buy Now</button>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<img src="garlic.png">
+
+<div class="card-content">
+<h4>Garlic Naan</h4>
+<p class="price">PKR 150</p>
+
+<div class="buttons">
+<button class="add" onclick="addToCart('Garlic Naan',150)">Add To Cart</button>
+<button class="buy" onclick="buyNow('Garlic Naan')">Buy Now</button>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===== RICE ===== -->
+
+<div class="category">
+
+<h3>🍚 Rice</h3>
+
+<div class="food-container">
+
+<div class="card">
+<img src="chicken biryani.png">
+
+<div class="card-content">
+<h4>Chicken Biryani</h4>
+<p class="price">PKR 660</p>
+
+<div class="buttons">
+<button class="add" onclick="addToCart('Chicken Biryani',660)">Add To Cart</button>
+<button class="buy" onclick="buyNow('Chicken Biryani')">Buy Now</button>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<img src="beef pulao.png">
+
+<div class="card-content">
+<h4>Beef Pulao</h4>
+<p class="price">PKR 1200</p>
+
+<div class="buttons">
+<button class="add" onclick="addToCart('Beef Pulao',1200)">Add To Cart</button>
+<button class="buy" onclick="buyNow('Beef Pulao')">Buy Now</button>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===== KARAHI ===== -->
+
+<div class="category">
+
+<h3>🍗 Karahi</h3>
+
+<div class="food-container">
+
+<div class="card">
+<img src="chicken karahi.png">
+
+<div class="card-content">
+<h4>Chicken Karahi</h4>
+<p class="price">PKR 1500</p>
+
+<div class="buttons">
+<button class="add" onclick="addToCart('Chicken Karahi',1500)">Add To Cart</button>
+<button class="buy" onclick="buyNow('Chicken Karahi')">Buy Now</button>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<img src="mutton k.png">
+
+<div class="card-content">
+<h4>Mutton Karahi</h4>
+<p class="price">PKR 2800</p>
+
+<div class="buttons">
+<button class="add" onclick="addToCart('Mutton Karahi',2800)">Add To Cart</button>
+<button class="buy" onclick="buyNow('Mutton Karahi')">Buy Now</button>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===== BBQ ===== -->
+
+<div class="category">
+
+<h3>🔥 BBQ</h3>
+
+<div class="food-container">
+
+<div class="card">
+<img src="chicken tikka.png">
+
+<div class="card-content">
+<h4>Chicken Tikka</h4>
+<p class="price">PKR 850</p>
+
+<div class="buttons">
+<button class="add" onclick="addToCart('Chicken Tikka',850)">Add To Cart</button>
+<button class="buy" onclick="buyNow('Chicken Tikka')">Buy Now</button>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<img src="sheekh kabab.png">
+
+<div class="card-content">
+<h4>Seekh Kebab</h4>
+<p class="price">PKR 700</p>
+
+<div class="buttons">
+<button class="add" onclick="addToCart('Seekh Kebab',700)">Add To Cart</button>
+<button class="buy" onclick="buyNow('Seekh Kebab')">Buy Now</button>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- ===== DESSERT ===== -->
+
+<div class="category">
+
+<h3>🍰 Desserts</h3>
+
+<div class="food-container">
+
+<div class="card">
+<img src="gulab j.png">
+
+<div class="card-content">
+<h4>Gulab Jamun</h4>
+<p class="price">PKR 300</p>
+
+<div class="buttons">
+<button class="add" onclick="addToCart('Gulab Jamun',300)">Add To Cart</button>
+<button class="buy" onclick="buyNow('Gulab Jamun')">Buy Now</button>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<img src="kheer.png">
+
+<div class="card-content">
+<h4>Kheer</h4>
+<p class="price">PKR 250</p>
+
+<div class="buttons">
+<button class="add" onclick="addToCart('Kheer',250)">Add To Cart</button>
+<button class="buy" onclick="buyNow('Kheer')">Buy Now</button>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- ===== CART ===== -->
+
+<section id="cart">
+
+<div class="cart">
+
+<h3>Shopping Cart</h3>
+
+<div id="cart-items">
+<p>No items added yet.</p>
+</div>
+
+<p class="total">
+Total: PKR <span id="total">0</span>
+</p>
+
+<button class="checkout" onclick="checkout()">
+Checkout
+</button>
+
+</div>
+
+</section>
+
+<!-- ===== CONTACT ===== -->
+
+<section id="contact">
+
+<h2 class="section-title">Contact Us</h2>
+
+<div class="cart">
+
+<h3>📍 Desi Tandoor Restaurant</h3>
+
+<p style="margin-top:15px;font-size:18px;">
+📞 Phone: +92 300 1234567
+</p>
+
+<p style="margin-top:15px;font-size:18px;">
+📧 Email: desitandoor@gmail.com
+</p>
+
+<p style="margin-top:15px;font-size:18px;">
+📍 Address: Lahore, Pakistan
+</p>
+
+<p style="margin-top:15px;font-size:18px;">
+🕒 Opening Hours: 12 PM - 12 AM
+</p>
+
+</div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+
+<footer>
+<p>© 2026 Desi Tandoor Restaurant</p>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function addToCart(name, price){
+
+cart.push({
+name:name,
+price:price
+});
+
+total += price;
+
+updateCart();
+
+alert(name + " added to cart!");
+
+}
+
+function updateCart(){
+
+const cartItems = document.getElementById("cart-items");
+const totalElement = document.getElementById("total");
+
+cartItems.innerHTML = "";
+
+if(cart.length === 0){
+
+cartItems.innerHTML = "<p>No items added yet.</p>";
+totalElement.innerText = 0;
+
+return;
+
+}
+
+cart.forEach((item,index)=>{
+
+cartItems.innerHTML += `
+
+<div class="cart-item">
+
+<span>${item.name} - PKR ${item.price}</span>
+
+<button class="remove-btn" onclick="removeItem(${index})">
+Remove
+</button>
+
+</div>
+
+`;
+
+});
+
+totalElement.innerText = total;
+
+}
+
+function removeItem(index){
+
+total -= cart[index].price;
+
+cart.splice(index,1);
+
+updateCart();
+
+}
+
+function buyNow(name){
+
+alert("Order placed for " + name);
+
+}
+
+function checkout(){
+
+if(cart.length === 0){
+
+alert("Your cart is empty!");
+return;
+
+}
+
+alert("Checkout Successful!");
+
+cart = [];
+total = 0;
+
+updateCart();
+
+}
+
+document.querySelectorAll('.card').forEach(card=>{
+
+card.addEventListener('mousemove',(e)=>{
+
+const rect = card.getBoundingClientRect();
+
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+
+const centerX = rect.width / 2;
+const centerY = rect.height / 2;
+
+const rotateX = ((y - centerY) / 20);
+const rotateY = ((centerX - x) / 20);
+
+card.style.transform = `
+rotateX(${rotateX}deg)
+rotateY(${rotateY}deg)
+scale(1.04)
+`;
+
+});
+
+card.addEventListener('mouseleave',()=>{
+
+card.style.transform = `
+rotateX(0deg)
+rotateY(0deg)
+scale(1)
+`;
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
